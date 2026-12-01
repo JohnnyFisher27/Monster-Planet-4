@@ -602,6 +602,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   currentChunk: {fileID: 1911396875}
+  chunkType: Forest
   spawnedChunks: []
   latestChunk: {fileID: 0}
   maxOpDistance: 50
@@ -1214,10 +1215,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 7363423139938091892, guid: 7c2735263bd334860a83d977826af83d, type: 3}
-      propertyPath: m_Mode
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 4529341538470242192, guid: 7c2735263bd334860a83d977826af83d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.08
@@ -1225,6 +1222,10 @@ PrefabInstance:
     - target: {fileID: 4529341538470242192, guid: 7c2735263bd334860a83d977826af83d, type: 3}
       propertyPath: m_LocalPosition.y
       value: -8.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7363423139938091892, guid: 7c2735263bd334860a83d977826af83d, type: 3}
+      propertyPath: m_Mode
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7571314582098270903, guid: 7c2735263bd334860a83d977826af83d, type: 3}
       propertyPath: m_LocalPosition.x

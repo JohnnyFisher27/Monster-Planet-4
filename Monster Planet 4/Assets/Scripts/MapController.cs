@@ -11,6 +11,7 @@ public class MapController : MonoBehaviour
     Vector3 noTerrainPosition;
     public LayerMask terrainMask;
     public GameObject currentChunk;
+    public string chunkType;
     PlayerController pm;
 
     [Header("Optimization")]
@@ -46,7 +47,7 @@ public class MapController : MonoBehaviour
             if (!Physics2D.OverlapCircle(currentChunk.transform.Find("Right").position, checkerRadius, terrainMask))
             {
                 noTerrainPosition = currentChunk.transform.Find("Right").position;
-                SpawnChunk();
+                SpawnChunk("Right");
             }
         }
         else if(pm.moveDir.x < 0 && pm.moveDir.y == 0) // left
@@ -54,7 +55,7 @@ public class MapController : MonoBehaviour
             if (!Physics2D.OverlapCircle(currentChunk.transform.Find("Left").position, checkerRadius, terrainMask))
             {
                 noTerrainPosition = currentChunk.transform.Find("Left").position;
-                SpawnChunk();
+                SpawnChunk("Left");
             }
         }
         else if(pm.moveDir.y < 0 && pm.moveDir.x == 0) // down
@@ -62,7 +63,7 @@ public class MapController : MonoBehaviour
             if (!Physics2D.OverlapCircle(currentChunk.transform.Find("Down").position, checkerRadius, terrainMask))
             {
                 noTerrainPosition = currentChunk.transform.Find("Down").position;
-                SpawnChunk();
+                SpawnChunk("Down");
             }
         }
         else if(pm.moveDir.y > 0 && pm.moveDir.x == 0) // up
@@ -70,10 +71,10 @@ public class MapController : MonoBehaviour
             if (!Physics2D.OverlapCircle(currentChunk.transform.Find("Up").position, checkerRadius, terrainMask))
             {
                 noTerrainPosition = currentChunk.transform.Find("Up").position;
-                SpawnChunk();
+                SpawnChunk("Up");
             }
         }
-        else if(pm.moveDir.y > 0 && pm.moveDir.x > 0) // right up
+        /*else if(pm.moveDir.y > 0 && pm.moveDir.x > 0) // right up
         {
             if (!Physics2D.OverlapCircle(currentChunk.transform.Find("Right Up").position, checkerRadius, terrainMask))
             {
@@ -104,13 +105,75 @@ public class MapController : MonoBehaviour
                 noTerrainPosition = currentChunk.transform.Find("Left Down").position;
                 SpawnChunk();
             }
-        }
+        }*/
     }
 
-    void SpawnChunk()
+    void SpawnChunk(string currentDirection = "")
     {
-        int rand = Random.Range(0, terrainChunks.Count);
-        Instantiate(terrainChunks[rand], noTerrainPosition, Quaternion.identity);
+        if (chunkType == "Forest")
+        {
+            int rand = Random.Range(0, terrainChunks.Count);
+            Instantiate(terrainChunks[rand], noTerrainPosition, Quaternion.identity);
+        }
+        else
+        {
+            
+            /*switch (currentChunk.name)
+            {
+                case "Dungeon Chunk 1(Clone)": // Vertical hallway
+                    
+                    rand = Random.Range(0, 2);
+                    break;
+                
+                case "Dungeon Chunk 2(Clone)": // 4 way connector hallway
+                    // Going up should connect to 1, 2, 4, 6, 7, 8, 9
+                    // Going down should connect to 1, 2, 5, 6, 7, 10, 11
+                    // Going left should connect to 2, 3, 4, 5, 7, 9, 10
+                    // Going right should connect to 2, 3, 4, 5, 6, 8, 11
+                    if (currentDirection == "Up" || currentDirection == "Down")
+                    {
+                        rand = Random.Range(0, 2);
+                    }
+
+                    else if (currentDirection == "Left" || currentDirection == "Right")
+                    {
+                        rand = Random.Range(1, 3);
+                    }
+                    break;
+
+                case "Dungeon Chunk 3(Clone)": // Horizontal hallway
+                    
+                    rand = Random.Range(1, 3);
+                    break;
+            }*/
+            int rand = 0;
+            int[] upDirections = {1, 2, 4, 8, 9};
+            int[] downDirections = {1, 2, 5, 10, 11};
+            int[] leftDirections = {2, 3, 4, 5, 9, 10};
+            int[] rightDirections = {2, 3, 4, 5, 8, 11};
+            
+            switch (currentDirection)
+            {
+                case "Up":
+                    int randomUpChunk = Random.Range(0, upDirections.Length);
+                    rand = upDirections[randomUpChunk];
+                    break;
+                case "Down":
+                    int randomDownChunk = Random.Range(0, downDirections.Length);
+                    rand = downDirections[randomDownChunk];
+                    break;
+                case "Left":
+                    int randomLeftChunk = Random.Range(0, leftDirections.Length);
+                    rand = leftDirections[randomLeftChunk];
+                    break;
+                case "Right":
+                    int randomRightChunk = Random.Range(0, rightDirections.Length);
+                    rand = rightDirections[randomRightChunk];
+                    break;
+            }
+            print("Chosen Chunk: " + rand);
+            Instantiate(terrainChunks[rand - 1], noTerrainPosition, Quaternion.identity);
+        }
 
         //Hank - Added Code to rebake navmesh surface when world changes
         NavMeshManager.rebakeMesh();
