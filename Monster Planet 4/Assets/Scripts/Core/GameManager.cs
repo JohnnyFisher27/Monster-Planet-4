@@ -14,7 +14,7 @@ public class GameManager
     public PlayerController playerController;
     public ProjectileManager projectileManager;
     public CameraController CameraController;
-    //public MapController MapController;
+    public MapController MapController;
     private static GameManager theInstance;
 
     public int chunksLoaded;
