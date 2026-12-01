@@ -6,6 +6,8 @@ public class PlayerController : MonoBehaviour
 {
     public event Action<Vector2> OnMove;
     public Stats stats;
+
+    public Weapon weapon;
     private GameObject player;
     private Rigidbody2D body;
     [SerializeField] private float speed = 5.0f;
@@ -36,6 +38,9 @@ public class PlayerController : MonoBehaviour
         stats = new Stats(player, 100, 10);
         stats.OnDeath += GameOver;
         animateMe = new PlayerAnimator(_animator);
+
+        weapon.SwitchWeapon(new Pistol());
+        EventBus.Instance.SwitchWeapon(weapon.WhatsMyWeapon().ammoCount);
     }
 
     // Update is called once per frame
@@ -70,6 +75,7 @@ public class PlayerController : MonoBehaviour
     }
     private void Shoot()
     {
+        EventBus.Instance.Attack(weapon.WhatsMyWeapon());
         GameManager.Instance.projectileManager.Fire(transform.position, Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue()) - transform.position, stats.attack, body.linearVelocity);
     }
 
