@@ -36,7 +36,10 @@ public class SpriteManager : MonoBehaviour
 
         foreach(SpriteRenderer renderer in spriteRenderers)
         {
-            renderer.sortingOrder = (int)(renderer.transform.position.y * -100);
+            if(!(renderer.sortingLayerName == "UI"))
+                renderer.sortingOrder = (int)(renderer.transform.position.y * -100);
+            else
+                renderer.sortingOrder = 999;
         }
     }
 }

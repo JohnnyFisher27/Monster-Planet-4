@@ -9,7 +9,7 @@ public class Enemy : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public int health;
     public int damage;
-    private Stats stats;
+    public Stats stats;
     private NavMeshAgent agent;
     private GameObject player;
     private float distance;
