@@ -41,7 +41,7 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
-  - name: Collidable
+  - name: Centipede
     uniqueID: 2737326547
     locked: 0
   m_RenderingLayers:
