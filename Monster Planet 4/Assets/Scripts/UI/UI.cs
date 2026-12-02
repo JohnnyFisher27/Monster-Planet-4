@@ -7,6 +7,6 @@ public class UI : MonoBehaviour
     public void restartGame() 
     {
         GameManager.Instance.state = GameManager.GameState.Play;
-        SceneManager.LoadScene("Map");
+        SceneManager.LoadScene("Dungeon");
     }
 }
