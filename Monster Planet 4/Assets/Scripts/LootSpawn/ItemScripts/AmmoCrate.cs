@@ -18,6 +18,7 @@ public class AmmoCrate : MonoBehaviour
     {
         if (collision.gameObject == GameManager.Instance.player)
             GameManager.Instance.playerController.extraAmmo += 50;
+            GameManager.Instance.playerController.ReloadAction();
 
         Destroy(gameObject);
     }

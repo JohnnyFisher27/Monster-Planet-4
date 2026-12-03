@@ -94,7 +94,7 @@ public class PlayerController : MonoBehaviour
         GameManager.Instance.projectileManager.Fire(transform.position, Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue()) - transform.position, stats.attack, body.linearVelocity);
     }
 
-    private void ReloadAction()
+    public void ReloadAction()
     {
         Gun gun = weapon.WhatsMyWeapon<Gun>();
         int magSize;
