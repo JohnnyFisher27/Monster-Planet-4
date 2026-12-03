@@ -45,7 +45,8 @@ public class Centipede : MonoBehaviour
     {
         if (collision.gameObject == player)
         {
-            SceneManager.LoadScene("Restart");
+            //moved this to PlayerController
+            //SceneManager.LoadScene("Restart");
             EventBus.Instance.DoDamage(GameManager.Instance.player, stats.attack);
         }
     }

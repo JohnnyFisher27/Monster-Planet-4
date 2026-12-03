@@ -30,6 +30,8 @@ public class Stats
                 health = 0;
                 OnDeath?.Invoke();
             }
+            //if healing
+            if(health > maxHealth) health = maxHealth;
         }
     }
 }

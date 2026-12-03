@@ -18,7 +18,7 @@ public class HealthUI : MonoBehaviour
 
     private void SetHealth()
     {
-        Stats hp = (reference == GameManager.Instance.player) ? reference.GetComponent<PlayerController>().stats : reference.GetComponent<Enemy>().stats;
+        Stats hp = reference.GetComponent<PlayerController>().stats;
         float ratio = (float) hp.health / hp.maxHealth;
         RectTransform rect = gameObject.GetComponent<RectTransform>();
         rect.sizeDelta = new Vector2(fullWidth * ratio, rect.sizeDelta.y);

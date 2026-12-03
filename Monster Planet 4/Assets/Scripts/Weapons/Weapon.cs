@@ -1,3 +1,5 @@
+using System;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Weapon : MonoBehaviour
@@ -27,6 +29,14 @@ public class Weapon : MonoBehaviour
     public WeaponType WhatsMyWeapon()
     {
         return weapon;
+    }
+
+    //solution to my problem https://stackoverflow.com/questions/10718364/check-if-t-inherits-or-implements-a-class-interface
+    public T WhatsMyWeapon<T>()
+    {
+        if (typeof(T).IsAssignableFrom(weapon.GetType()))
+            return (T) this.weapon;
+        else return default(T);
     }
 
     public void SwitchWeapon(WeaponType weapon)

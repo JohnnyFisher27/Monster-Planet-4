@@ -11,12 +11,14 @@ public class AmmoBar : MonoBehaviour
     {
         EventBus.Instance.WeaponSwitched += CreateWeapons;
         EventBus.Instance.UsedAttack += ConsumeAmmo;
+        EventBus.Instance.onReload += Reload;
     }
 
     void OnDestroy()
     {
         EventBus.Instance.WeaponSwitched -= CreateWeapons;
         EventBus.Instance.UsedAttack -= ConsumeAmmo;
+        EventBus.Instance.onReload -= Reload;
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -47,10 +49,17 @@ public class AmmoBar : MonoBehaviour
 
     private void ConsumeAmmo(WeaponType weapon)
     {
-        if (weapon is Pistol && weapon.ammoCount > 0)
+        if (weapon is Pistol && index >= 0)
         {
             ammoLine[index].transform.Find("Pistol-Bullet_0").gameObject.SetActive(false);
             index--;
         }
+    }
+
+    private void Reload(int ammo)
+    {
+        index += ammo;
+        for(int i=0; i<ammo; i++)
+            ammoLine[i].transform.Find("Pistol-Bullet_0").gameObject.SetActive(true);
     }
 }

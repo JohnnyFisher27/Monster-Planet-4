@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class PlayerController : MonoBehaviour
 {
@@ -8,6 +9,8 @@ public class PlayerController : MonoBehaviour
     public Stats stats;
 
     public Weapon weapon;
+    public int extraAmmo = 0;
+    private WeaponHandler weaponHandler;
     private GameObject player;
     private Rigidbody2D body;
     [SerializeField] private float speed = 5.0f;
@@ -16,7 +19,7 @@ public class PlayerController : MonoBehaviour
     [Header("Input Actions")]
     [SerializeField] private InputActionReference moveInput;
     [SerializeField] private InputActionReference mouseInput;
-    [SerializeField] private InputActionReference menuInput;
+    //[SerializeField] private InputActionReference menuInput;
     //how to animate https://youtu.be/AdQz2wStdLY
     [SerializeField] private Animator _animator;
 
@@ -30,6 +33,7 @@ public class PlayerController : MonoBehaviour
         //set gamemanager player model
         GameManager.Instance.player = this.gameObject;
         GameManager.Instance.playerController = this;
+        weaponHandler = this.GetComponent<WeaponHandler>();
     }
     void Start()
     {
@@ -50,13 +54,13 @@ public class PlayerController : MonoBehaviour
         {
             move();
             if (mouseInput.action.triggered)
-                Shoot();
+                Attack();
         }
 
-        //if(menuInput.action.triggered)
-        //{
-        //    MenuManager.Instance.SwitchScene("Main Menu");
-        //}
+        if(Keyboard.current.rKey.wasReleasedThisFrame)
+        {
+            ReloadAction();
+        }
     }
 
     private void move()
@@ -73,15 +77,37 @@ public class PlayerController : MonoBehaviour
         //if (input != Vector2.zero)
         OnMove?.Invoke(input);
     }
-    private void Shoot()
+    private void Attack()
     {
         EventBus.Instance.Attack(weapon.WhatsMyWeapon());
-        GameManager.Instance.projectileManager.Fire(transform.position, Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue()) - transform.position, stats.attack, body.linearVelocity);
     }
 
     private void GameOver()
     {
         //gameover trigger here
         GameManager.Instance.state = GameManager.GameState.GameOver;
+        SceneManager.LoadScene("Restart");
+    }
+
+    public void Shoot()
+    {
+        GameManager.Instance.projectileManager.Fire(transform.position, Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue()) - transform.position, stats.attack, body.linearVelocity);
+    }
+
+    private void ReloadAction()
+    {
+        Gun gun = weapon.WhatsMyWeapon<Gun>();
+        int magSize;
+        if (gun != null)
+        {
+            magSize = gun.magazineSize - gun.ammoCount;
+        }
+        else
+        {
+            magSize = 0;
+        }
+        if (extraAmmo < magSize) magSize = extraAmmo;
+        extraAmmo -= magSize;
+        weaponHandler.Reload(weapon, magSize);
     }
 }

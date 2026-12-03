@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class LootSpawner : MonoBehaviour
 {
+    private GameObject loot;
     private float timer;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -16,12 +17,12 @@ public class LootSpawner : MonoBehaviour
         if(timer >= 2.0f)
         {
             timer = 0f;
-            SpawnItem();
+            if(!loot) SpawnItem();
         }
     }
 
     private void SpawnItem()
     {
-
+        loot = Instantiate(SpawnManager.Instance.lootTable.dropItem(), transform);
     }
 }
