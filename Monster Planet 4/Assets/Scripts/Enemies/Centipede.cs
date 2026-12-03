@@ -11,6 +11,7 @@ public class Centipede : MonoBehaviour
     private GameObject player;
     [SerializeField] private Animator animator;
     [SerializeField] private float turnSpeed = 90f;
+    [SerializeField] private AudioClip ambienceSound;
     void Start()
     {
         //configure stats and behaviour
@@ -22,6 +23,8 @@ public class Centipede : MonoBehaviour
         agent.updateRotation = false;
         agent.updateUpAxis = false;
         agent.speed = 4.5f;
+
+        SoundFXManager.Instance.PlaySoundFXClip(ambienceSound, transform, 0.5f);
     }
 
     // Update is called once per frame

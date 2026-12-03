@@ -470,9 +470,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Centipede
   health: 1000
-  damage: 50
+  damage: 85
   animator: {fileID: 429512547}
   turnSpeed: 90
+  ambienceSound: {fileID: 8300000, guid: a2382b7ed036d4e408bd51f87bba8fd9, type: 3}
 --- !u!1 &437839948 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 9152301832209428197, guid: c9f5c5198e607435f93eaec6f53593ce, type: 3}
@@ -3958,6 +3959,51 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1648959980
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1648959982}
+  - component: {fileID: 1648959981}
+  m_Layer: 0
+  m_Name: SoundFXManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1648959981
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1648959980}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8eb6226f2568f4b888b58d7468187b2a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoundFXManager
+  SoundFXObject: {fileID: 7851284125640519214, guid: b78a497c09b9d451aa58510ef44e7edc, type: 3}
+--- !u!4 &1648959982
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1648959980}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.21113, y: 1.12577, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1701988230
 GameObject:
   m_ObjectHideFlags: 0
@@ -4314,3 +4360,4 @@ SceneRoots:
   - {fileID: 1533613675}
   - {fileID: 1142842964}
   - {fileID: 429512544}
+  - {fileID: 1648959982}
