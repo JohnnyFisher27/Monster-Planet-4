@@ -856,10 +856,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ea3408acc44e604ebc855281ae5e664, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  weapon: {fileID: 1929937748}
+  extraAmmo: 0
   speed: 5
   moveInput: {fileID: -1680190386980627800, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   mouseInput: {fileID: 1120369429361536294, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-  menuInput: {fileID: 0}
   _animator: {fileID: 1319117674}
   moveDir: {x: 0, y: 0}
 --- !u!212 &1319117671
@@ -1207,6 +1208,50 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 9152301832209428197, guid: 7c2735263bd334860a83d977826af83d, type: 3}
   m_PrefabInstance: {fileID: 4065076906802111799}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1929937747
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1929937749}
+  - component: {fileID: 1929937748}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1929937748
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1929937747}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37139a2d098b7714c8831f51efef1578, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Weapon
+--- !u!4 &1929937749
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1929937747}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -3.06969, y: -0.2519, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &4065076906802111799
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1317,3 +1362,4 @@ SceneRoots:
   - {fileID: 940953493}
   - {fileID: 1250315236}
   - {fileID: 1533613675}
+  - {fileID: 1929937749}

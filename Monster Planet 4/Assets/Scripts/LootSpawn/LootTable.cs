@@ -8,7 +8,7 @@ using UnityEditor;
 //using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.UIElements;
-using static UnityEditor.Progress;
+//using static UnityEditor.Progress;
 
 [CreateAssetMenu(fileName = "LootTable", menuName = "Scriptable Objects/LootTable")]
 public class LootTable : ScriptableObject
